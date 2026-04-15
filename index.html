@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biological Flow - Hệ Sinh Thái Tri Thức</title>
+    <style>
+        :root {
+            --primary: #1b4332;
+            --secondary: #2d6a4f;
+            --bright: #52b788;
+            --accent: #d8f3dc;
+            --text-dark: #1a1a1a;
+            --white: #ffffff;
+        }
+
+        @keyframes flowBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            line-height: 1.8; 
+            color: var(--text-dark); 
+            background: linear-gradient(-45deg, #f0f7f4, #ffffff, #e8f5e9);
+            background-size: 400% 400%;
+            animation: flowBG 15s ease infinite;
+            font-size: 19px;
+        }
+
+        /* Logo góc trên bên trái */
+        .header-logo-container {
+            width: 100%;
+            background: var(--white);
+            padding: 10px 20px;
+            display: flex;
+            justify-content: flex-start;
+            align-items: center;
+        }
+        .logo-small { height: 65px; width: auto; border-radius: 5px; }
+
+        /* Banner chính hiển thị đầy đủ */
+        .hero { width: 100%; background-color: var(--white); }
+        .hero img { width: 100%; height: auto; display: block; }
+
+        /* Trang trí liền mạch */
+        .flow-spacer {
+            height: 60px;
+            background: linear-gradient(to bottom, var(--white), transparent);
+            width: 100%;
+        }
+
+        .container { 
+            width: 100%; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            padding: 0 15px 30px 15px;
+        }
+
+        /* 3 cuốn sách được đẩy lùi xuống */
+        .book-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 25px; 
+            margin-top: 20px; 
+            margin-bottom: 50px;
+        }
+        .book-card { 
+            background: white; 
+            border-radius: 15px; 
+            overflow: hidden; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .book-card:hover { transform: translateY(-10px); }
+        .book-card img { width: 100%; height: auto; display: block; }
+
+        .audio-section {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 25px;
+            margin-bottom: 40px;
+            border: 2px solid var(--bright);
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
+        }
+        .audio-item { margin-bottom: 15px; }
+        .audio-item p { font-weight: bold; color: var(--primary); margin-bottom: 5px; }
+        audio { width: 100%; height: 40px; }
+
+        .content-box { 
+            background: var(--white); 
+            padding: 40px 30px; 
+            border-radius: 25px; 
+            box-shadow: 0 5px 25px rgba(0,0,0,0.05); 
+            margin-bottom: 40px;
+        }
+
+        .main-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            text-align: center;
+            font-weight: 800;
+            margin-bottom: 30px;
+            line-height: 1.4;
+            text-transform: uppercase;
+        }
+
+        h2.section-header { 
+            color: var(--secondary); 
+            margin: 40px 0 20px; 
+            font-size: 1.5rem; 
+            border-left: 6px solid var(--bright);
+            padding-left: 15px;
+        }
+
+        h3.sub-header { 
+            color: var(--primary); 
+            margin: 30px 0 15px; 
+            font-size: 1.3rem; 
+            font-weight: bold; 
+            border-bottom: 1px solid var(--accent);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .highlight-bar {
+            background: var(--primary);
+            color: var(--white);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            margin: 40px 0 25px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        p { margin-bottom: 18px; text-align: justify; }
+        ul { list-style: none; margin-bottom: 25px; }
+        li { margin-bottom: 12px; position: relative; padding-left: 28px; }
+        li::before { content: "●"; position: absolute; left: 0; color: var(--bright); font-size: 0.9rem; top: 2px; }
+
+        .slogan-footer {
+            text-align: center;
+            font-weight: bold;
+            font-style: italic;
+            color: var(--primary);
+            margin-top: 30px;
+            padding: 20px;
+            border-top: 1px solid var(--accent);
+        }
+
+        footer { 
+            background: var(--primary); color: var(--white); text-align: center; 
+            padding: 40px 20px; margin-top: 50px; 
+        }
+
+        @media (max-width: 768px) {
+            .book-grid { grid-template-columns: 1fr; }
+            .content-box { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="header-logo-container">
+    <img src="logo.jpg" alt="Logo Biological Flow" class="logo-small">
+</div>
+
+<div class="hero">
+    <img src="anh-chinh.png" alt="Biological Flow Banner">
+</div>
+
+<div class="flow-spacer"></div>
+
+<div class="container">
+    
+    <div class="book-grid">
+        <div class="book-card"><img src="sach-1.jpg" alt="Sách 1"></div>
+        <div class="book-card"><img src="sach-2.jpg" alt="Sách 2"></div>
+        <div class="book-card"><img src="sach-3.jpg" alt="Sách 3"></div>
+    </div>
+
+    <div class="audio-section">
+        <h2 style="color: var(--primary); text-align: center; margin-bottom: 20px; font-size: 1.4rem;">🎧 Phòng Nghe Tri Thức</h2>
+        <div class="audio-item">
+            <p>1. Giới thiệu Biological Flow (Voice chung):</p>
+            <audio controls><source src="voice-chung.mp3" type="audio/mpeg"></audio>
+        </div>
+        <div class="audio-item">
+            <p>2. Review Sách Infographic (Voice sách):</p>
+            <audio controls><source src="voice-sach.mp3" type="audio/mpeg"></audio>
+        </div>
+    </div>
+
+    <div class="content-box">
+        <div class="main-title">BIOLOGICAL FLOW - "Nơi tri thức không chỉ để học, mà để cảm nhận và thay đổi thế giới"</div>
+        <p>Chào mừng bạn đến với hệ sinh thái tri thức của Biological Flow. Chúng tôi tin rằng Sinh học không chỉ là những trang lý thuyết, mà là một dòng chảy không ngừng nghỉ kết nối sự sống, con người và tương lai.</p>
+
+        <h2 class="section-header">1. Khu vực: Sinh học với Tự nhiên</h2>
+        <p>Đây là nơi khởi nguồn của mọi dòng chảy. Sinh học giúp chúng ta giải mã những bí ẩn vĩ đại nhất của hành tinh xanh:</p>
+        <ul>
+            <li><strong>Giải mã sự đa dạng:</strong> Hiểu về sự phân hóa của 5 giới sinh vật, từ những vi khuẩn cổ xưa đến những hệ sinh thái rừng nhiệt đới phức tạp.</li>
+            <li><strong>Quy luật của sự sống:</strong> Khám phá cách các loài thích nghi, tiến hóa và tương tác để tạo nên sự cân bằng hoàn hảo của tự nhiên.</li>
+            <li><strong>Vẻ đẹp cấu trúc:</strong> Chiêm ngưỡng sự tinh xảo trong cấu tạo của tế bào, mô và cơ quan – những "cỗ máy" sinh học hoàn hảo nhất.</li>
+        </ul>
+
+        <h2 class="section-header">2. Khu vực: Sinh học với Con người</h2>
+        <p>Sinh học là tấm gương phản chiếu chính chúng ta. Hiểu về sinh học là hiểu về cách để sống tốt hơn và khỏe mạnh hơn:</p>
+        <ul>
+            <li><strong>Y sinh hiện đại:</strong> Ứng dụng đột phá từ công nghệ tế bào gốc, liệu pháp gene và vaccine để bảo vệ sức khỏe cộng đồng.</li>
+            <li><strong>Mật mã DNA:</strong> Khám phá bản đồ gene người để hiểu về di truyền, tính trạng và những tiềm năng vô hạn ẩn chứa trong mỗi cá thể.</li>
+            <li><strong>Kết nối Thân - Tâm:</strong> Nghiên cứu mối liên hệ giữa hệ thần kinh, nội tiết và hành vi, giúp con người làm chủ cảm xúc và tư duy.</li>
+        </ul>
+
+        <h2 class="section-header">3. Khu vực: Sinh học với Môi trường</h2>
+        <p>Trong bối cảnh biến đổi khí hậu toàn cầu, Sinh học đóng vai trò là "người bảo vệ" cho tương lai bền vững:</p>
+        <ul>
+            <li><strong>Cứu rỗi hành tinh:</strong> Phát triển các giải pháp xử lý ô nhiễm bằng vi sinh vật (bioremediation) và nhựa sinh học tự phân hủy.</li>
+            <li><strong>Bảo tồn đa dạng:</strong> Chiến lược bảo vệ các loài có nguy cơ tuyệt chủng và phục hồi các rạn san hô, rừng đầu nguồn.</li>
+            <li><strong>Nông nghiệp xanh:</strong> Tạo ra các giống cây trồng năng suất cao, kháng sâu bệnh mà không cần lạm dụng hóa chất, đảm bảo an ninh lương thực.</li>
+        </ul>
+
+        <h2 class="section-header">4. Khu vực: Khu sách Sinh học</h2>
+        <p>Điểm dừng chân quan trọng nhất cho các sĩ tử đang hướng tới kỳ thi THPT Quốc gia. Cuốn sách "Infographic Chinh phục kì thi THPT Quốc gia môn Sinh học" là tâm huyết của nhóm:</p>
+        <ul>
+            <li><strong>Tư duy hình ảnh (Infographic):</strong> Chuyển hóa 100% kiến thức khô khan thành sơ đồ, hình ảnh 3D và bảng biểu màu sắc. Giúp ghi nhớ nhanh hơn 5 lần so với cách học truyền thống.</li>
+            <li><strong>Lộ trình tinh gọn:</strong> Quét sạch kiến thức trọng tâm lớp 11 và 12, bám sát ma trận đề thi của Bộ Giáo dục & Đào tạo.</li>
+            <li><strong>Kỹ năng thực chiến:</strong> Chia sẻ các mẹo bấm máy tính, phương pháp loại trừ nhanh và chiến thuật xử lý các câu hỏi vận dụng cao (Phả hệ, Di truyền quần thể...).</li>
+        </ul>
+
+        <h2 class="section-header">5. Tầm nhìn Biological Flow</h2>
+        <p>Chúng tôi xây dựng Biological Flow không chỉ để cung cấp tài liệu, mà để tạo ra một cộng đồng yêu khoa học. Dòng chảy tri thức này sẽ:</p>
+        <ul>
+            <li>Phá bỏ rào cản giữa lý thuyết và thực tiễn.</li>
+            <li>Truyền cảm hứng để các bạn trẻ trở thành những nhà khoa học, bác sĩ, và nhà môi trường tương lai.</li>
+            <li>Đồng hành cùng bạn vượt qua mọi kỳ thi với tâm thế tự tin nhất.</li>
+        </ul>
+        <p style="text-align: center; font-weight: bold; margin-top: 20px; color: var(--primary);">"Biological Flow – Nơi tri thức không chỉ để học, mà để cảm nhận và thay đổi thế giới."</p>
+    </div>
+
+    <div class="content-box">
+        <div class="highlight-bar">INFOGRAPHIC CHINH PHỤC KÌ THI THPT QUỐC GIA MÔN SINH HỌC</div>
+
+        <h3 class="sub-header">I. Thông tin chung</h3>
+        <ul>
+            <li><strong>Tên sách:</strong> Chinh phục kì thi THPT Quốc Gia môn Sinh Học</li>
+            <li><strong>Tác giả:</strong> Đỗ Văn Đức</li>
+            <li><strong>Đơn vị phát triển:</strong> CCGroup</li>
+            <li><strong>Lĩnh vực:</strong> Sinh học</li>
+            <li><strong>Đối tượng:</strong> Học sinh THPT, đặc biệt là học sinh lớp 12 ôn thi THPT Quốc gia theo chương trình của Bộ GD</li>
+            <li><strong>Giá cả:</strong> 250.000 VNĐ</li>
+        </ul>
+
+        <h3 class="sub-header">II. Mục đích của cuốn sách</h3>
+        <ul>
+            <li>Hệ thống hóa toàn bộ kiến thức Sinh học THPT một cách logic, dễ hiểu.</li>
+            <li>Giúp học sinh nắm chắc bản chất thay vì học thuộc máy móc.</li>
+            <li>Rèn luyện tư duy làm bài trắc nghiệm nhanh và chính xác.</li>
+            <li>Hỗ trợ ôn tập hiệu quả cho kỳ thi THPT Quốc gia.</li>
+        </ul>
+
+        <h3 class="sub-header">III. Nội dung chính</h3>
+        <p><strong>1. Cấu trúc tổng thể của sách</strong></p>
+        <p>- Cuốn sách được chia thành 5 phần lớn: Di truyền học, Tiến hoá, Sinh thái học, Sinh học tế bào, Sinh học cơ thể.</p>
+        <p>- Trong mỗi phần gồm nhiều chuyên đề, và mỗi chuyên đề lại được chia thành các chủ đề nhỏ giúp học sinh tiếp cận kiến thức một cách chi tiết, dễ hiểu.</p>
+        <p>- Ở mỗi chủ đề, nội dung được trình bày theo cấu trúc: Tóm tắt kiến thức bằng hình ảnh, sơ đồ sinh động; Các dạng bài tập kèm phương pháp giải cụ thể; Ví dụ minh họa chi tiết giúp hiểu rõ cách làm.</p>
+        <p>- Sau mỗi chủ đề đều có bài tập tổng hợp để củng cố kiến thức, bao gồm nhiều bài tập chọn lọc từ đề thi trên cả nước. Đáp án và hướng dẫn được bố trí ở cuối sách giúp học sinh tự kiểm tra và đánh giá năng lực.</p>
+        <p>- Kiến thức được phân chia theo mức độ: Nhận biết → Thông hiểu → Vận dụng → Vận dụng cao.</p>
+
+        <h3 class="sub-header">IV. Những điểm nổi bật</h3>
+        <ul>
+            <li>Trình bày khoa học, rõ ràng, dễ học.</li>
+            <li>Bám sát cấu trúc đề thi THPT Quốc gia.</li>
+            <li>Hướng dẫn cách tư duy và phương pháp giải nhanh.</li>
+            <li>Có hệ thống bài tập phong phú, sát đề thi thật. Phù hợp cho cả học sinh trung bình đến nâng cao.</li>
+        </ul>
+
+        <h3 class="sub-header">V. Đối tượng phù hợp</h3>
+        <ul>
+            <li>Học sinh muốn củng cố kiến thức Sinh học.</li>
+            <li>Học sinh ôn thi THPT Quốc gia và muốn đạt điểm cao.</li>
+            <li>Người tự học tại nhà hoặc học sinh bị mất gốc cần nắm chắc kiến thức cơ bản.</li>
+            <li>Học sinh khá – giỏi muốn nâng cao kỹ năng làm bài và tư duy.</li>
+            <li>Giáo viên có thể sử dụng làm tài liệu tham khảo trong giảng dạy.</li>
+        </ul>
+
+        <h3 class="sub-header">VI. Ý nghĩa và giá trị</h3>
+        <ul>
+            <li>Tăng sự tự tin khi bước vào kỳ thi quan trọng.</li>
+            <li>Giúp học sinh hiểu sâu và hệ thống hóa toàn bộ kiến thức Sinh học THPT.</li>
+            <li>Rèn luyện kỹ năng làm bài trắc nghiệm nhanh, chính xác.</li>
+            <li>Nâng cao tư duy và khả năng vận dụng vào bài thi thực tế.</li>
+        </ul>
+
+        <h3 class="sub-header">VII. Lý do nên lựa chọn cuốn sách</h3>
+        <p><strong>1. Nội dung bám sát chương trình:</strong> Kiến thức đúng trọng tâm thi, phù hợp với chương trình của Bộ GD.</p>
+        <p><strong>2. Hệ thống kiến thức rõ ràng:</strong> Dễ học, dễ nhớ, phân dạng bài cụ thể.</p>
+        <p><strong>3. Phương pháp giải hiệu quả:</strong> Hướng dẫn tư duy làm bài, giúp tăng tốc độ và độ chính xác.</p>
+        <p><strong>4. Phù hợp nhiều đối tượng:</strong> Từ mất gốc đến nâng cao, tự học vẫn mang lại hiệu quả cao.</p>
+
+        <div style="background: #f0f7f4; padding: 25px; border-radius: 20px; margin-top: 40px; border: 1px dashed var(--bright); text-align: center;">
+            <p><strong>VIII. KẾT LUẬN</strong></p>
+            <p style="margin-bottom: 0;">Đây là tài liệu hữu ích giúp học sinh hiểu sâu – luyện chắc – làm nhanh – đạt điểm cao trong kỳ thi THPT Quốc gia môn Sinh học.</p>
+        </div>
+
+        <div class="slogan-footer">
+            "Biological Flow – Nơi tri thức không chỉ để học, mà để cảm nhận và thay đổi thế giới."
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p><strong>bioflowakb</strong></p>
+    <p style="font-size: 0.8rem; opacity: 0.8; margin-top: 5px;">Hệ sinh thái tri thức Biological Flow &copy; 2026</p>
+</footer>
+
+</body>
+</html>
